@@ -1,0 +1,12 @@
+{
+  "type": "code",
+  "side": "server",
+  "modid": "autoclose",
+  "name": "Auto Close",
+  "description": "After opening doors and gates, they automatically close after a while.",
+  "authors": ["DanaCraluminum (Original)", "RedconLegacy (Continuation)"],
+  "version": "1.2.0",
+  "dependencies": {
+      "game": "1.21.0"
+  }
+}
