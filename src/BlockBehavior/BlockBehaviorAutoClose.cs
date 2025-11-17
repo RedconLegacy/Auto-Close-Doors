@@ -53,8 +53,14 @@ public class BlockBehaviorAutoClose : BlockBehavior
         activationArgs.SetBool("opened", false);
         activationArgs.SetBool("isAutoClose", true);
 
+        // Check if the block is a door with a door behavior
         BEBehaviorDoor behavior = world.BlockAccessor.GetBlockEntity(blockSel?.Position)?.GetBehavior<BEBehaviorDoor>();
         if (behavior != null && behavior.Opened == true)
+        {
+            this.block.Activate(world, caller, blockSel, activationArgs);
+        }
+        // Check if the block is a gate (BlockBaseDoor without a block entity)
+        else if (this.block is BlockBaseDoor baseDoor && baseDoor.IsOpened())
         {
             this.block.Activate(world, caller, blockSel, activationArgs);
         }
